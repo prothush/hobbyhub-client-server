@@ -5,8 +5,12 @@ import App from './App.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import MainLayout from './layout/MainLayout.jsx'
 import Home from './Components/Home.jsx'
+import Login from './Components/Login.jsx'
+import Register from './Components/Register.jsx'
+import AuthProvider from './Contexts/AuthProvider.jsx'
+import { ToastContainer } from 'react-toastify';
 
-const router= createBrowserRouter([
+const router = createBrowserRouter([
   {
     path: "/",
     Component: MainLayout,
@@ -16,7 +20,12 @@ const router= createBrowserRouter([
         Component: Home
       },
       {
-        
+        path: "/login",
+        Component: Login
+      },
+      {
+        path: "/register",
+        Component: Register
       }
     ]
   }
@@ -26,6 +35,9 @@ const router= createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router}></RouterProvider>
+    <AuthProvider>
+      <ToastContainer />
+      <RouterProvider router={router}></RouterProvider>
+    </AuthProvider>
   </StrictMode>,
 )
