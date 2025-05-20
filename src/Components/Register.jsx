@@ -41,7 +41,7 @@ const Register = () => {
             .catch(error=>{
                 setUser(user)
             })
-            successMsg("User Create Successfully")
+            successMsg("User Created Successfully")
             navigate("/")
 
 
