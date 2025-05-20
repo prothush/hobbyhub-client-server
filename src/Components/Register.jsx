@@ -5,7 +5,7 @@ import { use } from 'react';
 
 const Register = () => {
 
-    const {createUser, successMsg, errorMsg, user, setUser, updateUser}= use(AuthContext)
+    const {createUser, successMsg, errorMsg, setUser, updateUser}= use(AuthContext)
     const [error, setError]= useState("")
     const navigate= useNavigate()
 
@@ -73,7 +73,7 @@ const Register = () => {
                         <span className='text-red-500 text-xs'>{error}</span>
                         <button type='submit' className="btn btn-neutral mt-4">Register</button>
                     </form>
-                    <p className='font-semibold text-center'>Already Have An Account? <Link className='text-secondary' to="/login">Login</Link></p>
+                    <p className='font-semibold text-center'>Already Have An Account? <Link className='text-secondary' to="/auth/login">Login</Link></p>
                 </div>
             </div>
         </div>

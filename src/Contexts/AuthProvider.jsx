@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState} from 'react';
-import { createUserWithEmailAndPassword, onAuthStateChanged, updateProfile} from "firebase/auth";
+import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, updateProfile} from "firebase/auth";
 import { auth } from '../firebase/firebase';
 import { toast } from 'react-toastify';
 
@@ -14,7 +14,9 @@ const AuthProvider = ({children}) => {
     const errorMsg= (msg)=>toast.error(msg)
 
 
-
+    const userLogin= (email, password)=>{
+        return signInWithEmailAndPassword(auth, email, password)
+    }
 
 
     const createUser= (email, password)=>{
@@ -38,6 +40,7 @@ const AuthProvider = ({children}) => {
 
 
     const authData= {
+        userLogin,
         createUser,
         successMsg,
         errorMsg,

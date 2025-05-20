@@ -34,8 +34,8 @@ const Navbar = () => {
                 </ul>
             </div>
             <div className="navbar-end gap-5">
-                <Link to="/login"><button className="btn btn-neutral">Login</button></Link>
-                <Link to="/register"><button className="btn btn-primary">Register</button></Link>
+                <Link to="/auth/login"><button className="btn btn-neutral">Login</button></Link>
+                <Link to="/auth/register"><button className="btn btn-primary">Register</button></Link>
             </div>
         </div>
     );

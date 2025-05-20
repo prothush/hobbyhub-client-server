@@ -9,6 +9,7 @@ import Login from './Components/Login.jsx'
 import Register from './Components/Register.jsx'
 import AuthProvider from './Contexts/AuthProvider.jsx'
 import { ToastContainer } from 'react-toastify';
+import AuthLayout from './layout/AuthLayout.jsx'
 
 const router = createBrowserRouter([
   {
@@ -19,14 +20,21 @@ const router = createBrowserRouter([
         index: true,
         Component: Home
       },
+    ]
+  },
+  {
+    path: "/auth",
+    Component: AuthLayout,
+    children: [
       {
-        path: "/login",
+        path: "/auth/login",
         Component: Login
       },
       {
-        path: "/register",
+        path: "/auth/register",
         Component: Register
       }
+
     ]
   }
 ])
