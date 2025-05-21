@@ -15,16 +15,20 @@ const AuthProvider = ({children}) => {
 
 
     const userLogin= (email, password)=>{
+        setLoading(true)
         return signInWithEmailAndPassword(auth, email, password)
+
     }
 
 
     const createUser= (email, password)=>{
+        setLoading(true)
         return createUserWithEmailAndPassword(auth, email, password)
         
     }
 
     const updateUser= (updatedData)=>{
+        setLoading(true)
         return updateProfile(auth.currentUser, updatedData)
     }
 
@@ -46,7 +50,9 @@ const AuthProvider = ({children}) => {
         errorMsg,
         user,
         setUser,
-        updateUser
+        updateUser,
+        loading,
+        setLoading
 
 
     }

@@ -4,7 +4,7 @@ import { AuthContext } from '../Contexts/AuthProvider';
 
 const Navbar = () => {
 
-    const { user } = use(AuthContext)
+    const { user, loading } = use(AuthContext)
 
     const links = (
         <>
@@ -37,7 +37,9 @@ const Navbar = () => {
                 </ul>
             </div>
             <div className="navbar-end gap-5">
+                
                 {
+                    loading ? <span className="loading loading-spinner loading-xl"></span> :
                     user ?
                         <div className="relative group">
                             {user.photoURL ? 

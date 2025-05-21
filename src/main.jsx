@@ -10,6 +10,9 @@ import Register from './Components/Register.jsx'
 import AuthProvider from './Contexts/AuthProvider.jsx'
 import { ToastContainer } from 'react-toastify';
 import AuthLayout from './layout/AuthLayout.jsx'
+import CreateGroup from './Components/CreateGroup.jsx'
+import AllGroups from './Components/AllGroups.jsx'
+import MyGroups from './Components/MyGroups.jsx'
 
 const router = createBrowserRouter([
   {
@@ -20,6 +23,18 @@ const router = createBrowserRouter([
         index: true,
         Component: Home
       },
+      {
+        path: "creategroup",
+        Component: CreateGroup
+      },
+      {
+        path: "allgroups",
+        Component: AllGroups
+      },
+      {
+        path: "mygroups",
+        Component: MyGroups
+      }
     ]
   },
   {
