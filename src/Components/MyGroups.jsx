@@ -1,26 +1,48 @@
 import React, { use, useState } from 'react';
 import { AuthContext } from '../Contexts/AuthProvider';
 import { useLoaderData } from 'react-router';
+import Swal from 'sweetalert2';
 
 const MyGroups = () => {
 
     const groups = useLoaderData()
-    const {user} = use(AuthContext)
+    const { user } = use(AuthContext)
 
     const [userGroups, setuserGroups] = useState(groups.filter(group => group.email == user.email))
 
-    const handleDeleteGroup= (id)=>{
-        
-        fetch(`http://localhost:3000/groups/${id}`,{
-            method: "DELETE"
-        })
-        .then(res=>res.json())
-        .then(data=>{
-            if(data.deletedCount){
-                const remaining= userGroups.filter(group=>group._id !== id)
-                setuserGroups(remaining)
+    const handleDeleteGroup = (id) => {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`http://localhost:3000/groups/${id}`, {
+                    method: "DELETE"
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.deletedCount) {
+
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Your file has been deleted.",
+                                icon: "success"
+                            });
+
+                            const remaining = userGroups.filter(group => group._id !== id)
+                            setuserGroups(remaining)
+                        }
+                    })
+
             }
-        })
+        });
+
+
 
 
 
@@ -52,22 +74,22 @@ const MyGroups = () => {
                 </thead>
                 <tbody>
                     {
-                        userGroups.map(group =><tr>
-                        <td></td>
-                        <td>{group.groupname}</td>
-                        <td>{group.category}</td>
-                        <td>{group.location}</td>
-                        <td>{group.maxnumber}</td>
-                        <td>{group.date}</td>
-                        <td className='space-x-4'>
-                            <button className='btn btn-warning'>Update</button>
-                            <button onClick={()=>handleDeleteGroup(group._id)} className='btn btn-error'>Delete</button>
-                        </td>
+                        userGroups.map(group => <tr>
+                            <td></td>
+                            <td>{group.groupname}</td>
+                            <td>{group.category}</td>
+                            <td>{group.location}</td>
+                            <td>{group.maxnumber}</td>
+                            <td>{group.date}</td>
+                            <td className='flex gap-5'>
+                                <button className='btn btn-warning'>Update</button>
+                                <button onClick={() => handleDeleteGroup(group._id)} className='btn btn-error'>Delete</button>
+                            </td>
 
-                    </tr>
-                    )
+                        </tr>
+                        )
                     }
-                    
+
 
                 </tbody>
 

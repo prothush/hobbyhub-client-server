@@ -6,6 +6,7 @@ const Navbar = () => {
 
     const { user, loading, logOut, successMsg } = use(AuthContext)
     const navigate = useNavigate()
+    console.log(loading)
 
     const handleSignout = () => {
         logOut()
@@ -14,7 +15,7 @@ const Navbar = () => {
                 successMsg("User Signout")
                 navigate("/auth/login")
             })
-            .catch(error => {})
+            .catch(error => { })
 
 
     }
@@ -52,35 +53,42 @@ const Navbar = () => {
             <div className="navbar-end gap-5">
 
                 {
-                    loading ? <span className="loading loading-spinner loading-xl"></span> :
-                        user ?
-                            <div className="relative group">
-                                {user.photoURL ?
-                                    <img
-                                        className="w-12 h-12 rounded-full object-cover ring-2 ring-amber-400 cursor-pointer"
-                                        src={user.photoURL}
-                                    />
-                                    :
-                                    <button className="btn font-semibold px-4 py-2 rounded-full shadow-md transition duration-200">
-                                        User
-                                    </button>
-                                }
 
-                                <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10">
-                                    <div className="p-4 space-y-3 text-sm text-gray-700">
-                                        <p className="font-semibold break-words">
-                                            👤 {user.displayName || ''}
-                                        </p>
-                                        <button onClick={handleSignout} className="w-full text-center bg-amber-500 text-white py-1.5 rounded-md hover:bg-amber-600 transition duration-200">
-                                            Sign Out
-                                        </button>
-                                    </div>
+                    user ?
+
+                        <div className="relative group">
+                            {user.photoURL ?
+                                <img
+                                    className="w-12 h-12 rounded-full object-cover ring-2 ring-amber-400 cursor-pointer"
+                                    src={user.photoURL}
+                                />
+                                :
+                                <button className="btn font-semibold px-4 py-2 rounded-full shadow-md transition duration-200">
+                                    User
+                                </button>
+                            }
+
+                            <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10">
+                                <div className="p-4 space-y-3 text-sm text-gray-700">
+                                    <p className="font-semibold break-words">
+                                        👤 {user.displayName || ''}
+                                    </p>
+                                    <button onClick={handleSignout} className="w-full text-center bg-amber-500 text-white py-1.5 rounded-md hover:bg-amber-600 transition duration-200">
+                                        Sign Out
+                                    </button>
                                 </div>
-                            </div> :
-                            <>
-                                <Link to="/auth/login"><button className="btn btn-neutral">Login</button></Link>
-                                <Link to="/auth/register"><button className="btn btn-primary">Register</button></Link>
-                            </>
+                            </div>
+                        </div> :
+                        <>
+                            {
+                                loading ? <span className="loading loading-spinner loading-xl"></span> : <>
+                                    <Link to="/auth/login"><button className="btn btn-neutral">Login</button></Link>
+                                    <Link to="/auth/register"><button className="btn btn-primary">Register</button></Link>
+                                </>
+                            }
+
+                        </>
+
                 }
 
             </div>
