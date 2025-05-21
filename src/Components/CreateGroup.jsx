@@ -1,14 +1,37 @@
-import React from 'react';
+import React, { use } from 'react';
+import { AuthContext } from '../Contexts/AuthProvider';
+import Swal from 'sweetalert2';
 
 const CreateGroup = () => {
 
-    const handleGroupCreate= (e)=>{
+    const { user } = use(AuthContext)
+
+    const handleGroupCreate = (e) => {
         e.preventDefault()
         const form = e.target
-        const formData= new FormData(form)
-        const data= Object.fromEntries(formData.entries())
-        console.log(data)
-        
+        const formData = new FormData(form)
+        const createdGroup = Object.fromEntries(formData.entries())
+
+        fetch("http://localhost:3000/groups", {
+            method: "POST",
+            headers: {
+                "content-type": "application/json"
+            },
+            body: JSON.stringify(createdGroup)
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.insertedId) {
+                    Swal.fire({
+                        title: "Group Created Successfully",
+                        icon: "success",
+                        draggable: true
+                    });
+                }
+            })
+
+
+
     }
 
 
@@ -68,12 +91,12 @@ const CreateGroup = () => {
 
                     <div>
                         <label className="label font-semibold">Your Name</label>
-                        <input name="name" type="text" className="input input-bordered w-full bg-gray-100" readOnly />
+                        <input name="name" defaultValue={user.displayName} type="text" className="input input-bordered w-full bg-gray-100" readOnly />
                     </div>
 
                     <div>
                         <label className="label font-semibold">Your Email</label>
-                        <input name="email" type="email" className="input input-bordered w-full bg-gray-100" readOnly />
+                        <input name="email" defaultValue={user.email} type="email" className="input input-bordered w-full bg-gray-100" readOnly />
                     </div>
 
                     <div className="pt-4">
