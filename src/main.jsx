@@ -14,6 +14,7 @@ import CreateGroup from './Components/CreateGroup.jsx'
 import AllGroups from './Components/AllGroups.jsx'
 import MyGroups from './Components/MyGroups.jsx'
 import GroupDetails from './Components/GroupDetails.jsx'
+import PrivateRoute from './Contexts/PrivateRoute.jsx'
 
 const router = createBrowserRouter([
   {
@@ -26,7 +27,7 @@ const router = createBrowserRouter([
       },
       {
         path: "creategroup",
-        Component: CreateGroup
+        element: <PrivateRoute><CreateGroup></CreateGroup></PrivateRoute>
       },
       {
         path: "allgroups",
@@ -40,7 +41,7 @@ const router = createBrowserRouter([
       },
       {
         path: "mygroups",
-        Component: MyGroups
+        element: <PrivateRoute><MyGroups></MyGroups></PrivateRoute>
       },
       
     ]

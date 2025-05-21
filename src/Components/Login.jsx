@@ -1,11 +1,13 @@
 import React, { use } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Contexts/AuthProvider';
 
 const Login = () => {
 
     const {userLogin, successMsg, errorMsg}= use(AuthContext)
     const navigate= useNavigate()
+
+    const location= useLocation()
 
     const handleLogin= (e)=>{
         e.preventDefault()
@@ -18,7 +20,7 @@ const Login = () => {
 
         userLogin(email, password)
         .then(result=>{
-            navigate("/")
+            navigate(`${location.state ? location.state : "/"}`)
             successMsg("Successfully logged In")
             
         })
