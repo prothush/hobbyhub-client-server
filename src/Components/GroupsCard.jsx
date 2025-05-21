@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const GroupsCard = ({group}) => {
-    console.log(group)
 
     return (
         <div key={group.id} className="card bg-base-100 shadow-xl">
@@ -19,7 +18,7 @@ const GroupsCard = ({group}) => {
                 <p><strong>Start Date:</strong> {group.date}</p>
               </div>
               <div className="card-actions justify-end mt-4">
-                <Link to={`/groups/${group._id}`} className="btn btn-primary">
+                <Link to={`/groupsdetails/${group._id}`} className="btn btn-primary">
                   See More
                 </Link>
               </div>

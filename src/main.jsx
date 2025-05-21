@@ -13,6 +13,7 @@ import AuthLayout from './layout/AuthLayout.jsx'
 import CreateGroup from './Components/CreateGroup.jsx'
 import AllGroups from './Components/AllGroups.jsx'
 import MyGroups from './Components/MyGroups.jsx'
+import GroupDetails from './Components/GroupDetails.jsx'
 
 const router = createBrowserRouter([
   {
@@ -33,9 +34,15 @@ const router = createBrowserRouter([
         Component: AllGroups
       },
       {
+        path:"groupsdetails/:id",
+        loader: ({params})=>fetch(`http://localhost:3000/groups/${params.id}`),
+        Component: GroupDetails
+      },
+      {
         path: "mygroups",
         Component: MyGroups
-      }
+      },
+      
     ]
   },
   {
