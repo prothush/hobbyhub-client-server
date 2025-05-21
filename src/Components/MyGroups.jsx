@@ -1,9 +1,77 @@
-import React from 'react';
+import React, { use, useState } from 'react';
+import { AuthContext } from '../Contexts/AuthProvider';
+import { useLoaderData } from 'react-router';
 
 const MyGroups = () => {
+
+    const groups = useLoaderData()
+    const { user } = use(AuthContext)
+
+    const [userGroups, setuserGroups] = useState(groups.filter(group => group.email == user.email))
+
+    const handleDeleteGroup= (id)=>{
+        
+        fetch(`http://localhost:3000/groups/${id}`,{
+            method: "DELETE"
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            if(data.deletedCount){
+                const remaining= userGroups.filter(group=>group._id !== id)
+                setuserGroups(remaining)
+            }
+        })
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
     return (
-        <div>
-            My groups
+        <div className="overflow-x-auto w-11/12 mx-auto">
+            <table className="table table-xs">
+                <thead>
+                    <tr>
+                        <th>SL</th>
+                        <th>Group Name</th>
+                        <th>Category</th>
+                        <th>Meeting Location</th>
+                        <th>Max Members</th>
+                        <th>Start Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {
+                        userGroups.map(group =><tr>
+                        <td></td>
+                        <td>{group.groupname}</td>
+                        <td>{group.category}</td>
+                        <td>{group.location}</td>
+                        <td>{group.maxnumber}</td>
+                        <td>{group.date}</td>
+                        <td className='space-x-4'>
+                            <button className='btn btn-warning'>Update</button>
+                            <button onClick={()=>handleDeleteGroup(group._id)} className='btn btn-error'>Delete</button>
+                        </td>
+
+                    </tr>
+                    )
+                    }
+                    
+
+                </tbody>
+
+            </table>
         </div>
     );
 };

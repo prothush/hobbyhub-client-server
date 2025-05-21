@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { use } from 'react';
 import GroupsCard from './GroupsCard';
 import { useLoaderData } from 'react-router';
 
 const AllGroups = () => {
 
-    const groups= useLoaderData()
+  const groups= useLoaderData()
 
   return (
     <div className="w-11/12 mx-auto px-4 py-6">
