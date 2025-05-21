@@ -5,7 +5,7 @@ import { useLoaderData } from 'react-router';
 const MyGroups = () => {
 
     const groups = useLoaderData()
-    const { user } = use(AuthContext)
+    const {user} = use(AuthContext)
 
     const [userGroups, setuserGroups] = useState(groups.filter(group => group.email == user.email))
 
