@@ -1,0 +1,90 @@
+import React from 'react';
+import { useLoaderData } from 'react-router';
+
+const UpdateGroup = () => {
+    const group= useLoaderData()
+    const {_id}= group
+
+    const handleGroupUpdate= (e)=>{
+        e.preventDefault()
+        const form= e.target
+        const formData= new FormData(form)
+        const updatedData= Object.fromEntries(formData.entries())
+        
+        fetch(`http://localhost:3000/groups/${_id}`,{
+            method: "PUT",
+            headers: {
+                "content-type" : "application/json"
+            },
+            body: JSON.stringify(updatedData)
+        })
+        .then(res=>res.json())
+        .then(data=>{
+            console.log(data)
+        })
+    }
+
+
+    return (
+        <div>
+            <div className="max-w-3xl mx-auto p-6 mt-10 bg-base-100 shadow-md rounded-lg">
+                <h2 className="text-3xl font-bold text-center mb-8">Update your group</h2>
+
+                <form className="space-y-6" onSubmit={handleGroupUpdate}>
+
+                    <div>
+                        <label className="label font-semibold">Group Name</label>
+                        <input type="text" name="groupname" placeholder="Enter group name" className="input input-bordered w-full" defaultValue={group.groupname} />
+                    </div>
+
+                    <div>
+                        <label className="label font-semibold">Hobby Category</label>
+                        <select className="select select-bordered w-full" name="category" defaultValue={group.category}>
+                            <option disabled value="">Select a category</option>
+                            <option>Drawing & Painting</option>
+                            <option>Photography</option>
+                            <option>Video Gaming</option>
+                            <option>Fishing</option>
+                            <option>Running</option>
+                            <option>Cooking</option>
+                            <option>Reading</option>
+                            <option>Writing</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="label font-semibold">Description</label>
+                        <textarea name="description" className="textarea textarea-bordered w-full" placeholder="Describe the group" defaultValue={group.description}></textarea>
+                    </div>
+
+                    <div>
+                        <label className="label font-semibold">Meeting Location</label>
+                        <input name="location" type="text" className="input input-bordered w-full" defaultValue={group.location} />
+                    </div>
+
+                    <div>
+                        <label className="label font-semibold">Max Members</label>
+                        <input name="maxnumber" type="number" min="1" className="input input-bordered w-full" defaultValue={group.maxnumber}/>
+                    </div>
+
+                    <div>
+                        <label className="label font-semibold">Start Date</label>
+                        <input name="date" type="date" className="input input-bordered w-full" defaultValue={group.date}/>
+                    </div>
+
+                    <div>
+                        <label className="label font-semibold">Image URL</label>
+                        <input name="photourl" type="url" className="input input-bordered w-full" defaultValue={group.photourl}/>
+                    </div>
+
+                    <div className="pt-4">
+                        <button type="submit" className="btn btn-primary w-full">Update</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    );
+};
+
+export default UpdateGroup;

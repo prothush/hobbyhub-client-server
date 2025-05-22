@@ -1,6 +1,6 @@
 import React, { use, useState } from 'react';
 import { AuthContext } from '../Contexts/AuthProvider';
-import { useLoaderData } from 'react-router';
+import { Link, useLoaderData } from 'react-router';
 import Swal from 'sweetalert2';
 
 const MyGroups = () => {
@@ -9,6 +9,7 @@ const MyGroups = () => {
     const { user } = use(AuthContext)
 
     const [userGroups, setuserGroups] = useState(groups.filter(group => group.email == user.email))
+
 
     const handleDeleteGroup = (id) => {
         Swal.fire({
@@ -41,11 +42,6 @@ const MyGroups = () => {
 
             }
         });
-
-
-
-
-
     }
 
 
@@ -82,7 +78,7 @@ const MyGroups = () => {
                             <td>{group.maxnumber}</td>
                             <td>{group.date}</td>
                             <td className='flex gap-5'>
-                                <button className='btn btn-warning'>Update</button>
+                                <Link to={`/updategroup/${group._id}`}><button className='btn btn-warning'>Update</button></Link>
                                 <button onClick={() => handleDeleteGroup(group._id)} className='btn btn-error'>Delete</button>
                             </td>
 

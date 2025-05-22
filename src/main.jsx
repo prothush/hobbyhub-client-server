@@ -15,6 +15,7 @@ import AllGroups from './Components/AllGroups.jsx'
 import MyGroups from './Components/MyGroups.jsx'
 import GroupDetails from './Components/GroupDetails.jsx'
 import PrivateRoute from './Contexts/PrivateRoute.jsx'
+import UpdateGroup from './Components/UpdateGroup.jsx'
 
 const router = createBrowserRouter([
   {
@@ -44,6 +45,14 @@ const router = createBrowserRouter([
         loader: ()=>fetch("http://localhost:3000/groups"),
         element: <PrivateRoute><MyGroups></MyGroups></PrivateRoute>
       },
+      {
+        path: "updategroup/:id",
+        loader: ({params})=>fetch(`http://localhost:3000/groups/${params.id}`),
+        element: <PrivateRoute><UpdateGroup></UpdateGroup></PrivateRoute>
+
+
+
+      }
       
     ]
   },
