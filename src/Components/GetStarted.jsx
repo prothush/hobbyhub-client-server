@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 
 const GetStarted = () => {
     return (
-        <section className="py-16 bg-primary text-primary-content">
+        <section className="py-16 bg-primary text-primary-content mt-10">
             <div className="w-11/12 mx-auto px-4 text-center">
                 <h2 className="text-3xl md:text-4xl font-bold mb-4">
                     Ready to Start Your Own Hobby Group?
