@@ -11,7 +11,22 @@ const UpdateGroup = () => {
         e.preventDefault()
         const form = e.target
         const formData = new FormData(form)
-        const updatedData = Object.fromEntries(formData.entries())
+
+        const groupname= formData.get("groupname")
+        const category= formData.get("category")
+        const description= formData.get("description")
+        const location= formData.get("location")
+        const maxnumber= formData.get("maxnumber")
+        const date= formData.get("date")
+        const photourl= formData.get("photourl")
+
+
+        const updatedData={groupname, category, description, location, maxnumber, date, photourl}
+
+        // const {updatedData} = Object.fromEntries(formData.entries())
+
+
+        
 
         fetch(`http://localhost:3000/groups/${_id}`, {
             method: "PUT",
