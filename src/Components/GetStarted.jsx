@@ -11,7 +11,7 @@ const GetStarted = () => {
                 <p className="text-lg mb-8">
                     Connect with like-minded people, organize meetups, and grow a passionate community around your interests. It all starts with one click.
                 </p>
-                <Link to="/creategroup" className="btn btn-secondary text-lg">
+                <Link to="/creategroup" className="btn btn-neutral text-lg">
                     Create a Group
                 </Link>
             </div>

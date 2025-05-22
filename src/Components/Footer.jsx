@@ -15,9 +15,9 @@ const Footer = () => {
                     <h3 className="font-semibold mb-2">Quick Links</h3>
                     <ul className="space-y-1">
                         <li><Link to="/" className="link link-hover">Home</Link></li>
-                        <li><Link to="/groups" className="link link-hover">All Groups</Link></li>
-                        <li><Link to="/createGroup" className="link link-hover">Create Group</Link></li>
-                        <li><Link to="/myGroups" className="link link-hover">My Groups</Link></li>
+                        <li><Link to="/allgroups" className="link link-hover">All Groups</Link></li>
+                        <li><Link to="/creategroup" className="link link-hover">Create Group</Link></li>
+                        <li><Link to="/mygroups" className="link link-hover">My Groups</Link></li>
                     </ul>
                 </div>
 

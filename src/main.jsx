@@ -16,11 +16,13 @@ import MyGroups from './Components/MyGroups.jsx'
 import GroupDetails from './Components/GroupDetails.jsx'
 import PrivateRoute from './Contexts/PrivateRoute.jsx'
 import UpdateGroup from './Components/UpdateGroup.jsx'
+import Error from './Components/Error.jsx'
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: MainLayout,
+    errorElement: <Error></Error>,
     children: [
       {
         index: true,

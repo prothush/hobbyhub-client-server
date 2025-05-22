@@ -44,18 +44,9 @@ const MyGroups = () => {
         });
     }
 
-
-
-
-
-
-
-
-
-
-
     return (
-        <div className="overflow-x-auto w-11/12 mx-auto">
+        <div className="overflow-x-auto w-11/12 mx-auto mt-10 h-[80vh]">
+            <h1 className="text-3xl font-bold mb-6 text-center">My Groups</h1>
             <table className="table table-xs">
                 <thead>
                     <tr>
@@ -70,16 +61,16 @@ const MyGroups = () => {
                 </thead>
                 <tbody>
                     {
-                        userGroups.map(group => <tr>
-                            <td></td>
+                        userGroups.map((group, index) => <tr key={group._id}>
+                            <td>{index+1}</td>
                             <td>{group.groupname}</td>
                             <td>{group.category}</td>
                             <td>{group.location}</td>
                             <td>{group.maxnumber}</td>
                             <td>{group.date}</td>
                             <td className='flex gap-5'>
-                                <Link to={`/updategroup/${group._id}`}><button className='btn btn-warning'>Update</button></Link>
-                                <button onClick={() => handleDeleteGroup(group._id)} className='btn btn-error'>Delete</button>
+                                <Link to={`/updategroup/${group._id}`}><button className='btn btn-xs lg:btn-md  btn-warning'>Update</button></Link>
+                                <button onClick={() => handleDeleteGroup(group._id)} className='btn btn-xs lg:btn-md btn-error'>Delete</button>
                             </td>
 
                         </tr>

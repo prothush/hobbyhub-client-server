@@ -1,4 +1,4 @@
-import React, { use } from 'react';
+import React from 'react';
 import GroupsCard from './GroupsCard';
 import { useLoaderData } from 'react-router';
 
