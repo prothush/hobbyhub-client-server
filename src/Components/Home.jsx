@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Slider from './Slider';
 import FeaturedGroups from './FeaturedGroups';
 import HowItWorks from './HowItWorks';
+import GetStarted from './GetStarted';
 
 const Home = () => {
 
@@ -21,6 +22,7 @@ const Home = () => {
             <Slider></Slider>
             <FeaturedGroups groups={groups}></FeaturedGroups>
             <HowItWorks></HowItWorks>
+            <GetStarted></GetStarted>
         </div>
     );
 };
