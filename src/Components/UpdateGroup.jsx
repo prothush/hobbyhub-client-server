@@ -1,27 +1,39 @@
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useNavigate } from 'react-router';
+import Swal from 'sweetalert2';
 
 const UpdateGroup = () => {
-    const group= useLoaderData()
-    const {_id}= group
+    const group = useLoaderData()
+    const { _id } = group
+    const navigate= useNavigate()
 
-    const handleGroupUpdate= (e)=>{
+    const handleGroupUpdate = (e) => {
         e.preventDefault()
-        const form= e.target
-        const formData= new FormData(form)
-        const updatedData= Object.fromEntries(formData.entries())
-        
-        fetch(`http://localhost:3000/groups/${_id}`,{
+        const form = e.target
+        const formData = new FormData(form)
+        const updatedData = Object.fromEntries(formData.entries())
+
+        fetch(`http://localhost:3000/groups/${_id}`, {
             method: "PUT",
             headers: {
-                "content-type" : "application/json"
+                "content-type": "application/json"
             },
             body: JSON.stringify(updatedData)
         })
-        .then(res=>res.json())
-        .then(data=>{
-            console.log(data)
-        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.modifiedCount) {
+                    Swal.fire({
+                        position: "top-end",
+                        icon: "success",
+                        title: "Group info update successfully",
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                    navigate("/mygroups")
+                    
+                }
+            })
     }
 
 
@@ -64,17 +76,17 @@ const UpdateGroup = () => {
 
                     <div>
                         <label className="label font-semibold">Max Members</label>
-                        <input name="maxnumber" type="number" min="1" className="input input-bordered w-full" defaultValue={group.maxnumber}/>
+                        <input name="maxnumber" type="number" min="1" className="input input-bordered w-full" defaultValue={group.maxnumber} />
                     </div>
 
                     <div>
                         <label className="label font-semibold">Start Date</label>
-                        <input name="date" type="date" className="input input-bordered w-full" defaultValue={group.date}/>
+                        <input name="date" type="date" className="input input-bordered w-full" defaultValue={group.date} />
                     </div>
 
                     <div>
                         <label className="label font-semibold">Image URL</label>
-                        <input name="photourl" type="url" className="input input-bordered w-full" defaultValue={group.photourl}/>
+                        <input name="photourl" type="url" className="input input-bordered w-full" defaultValue={group.photourl} />
                     </div>
 
                     <div className="pt-4">
