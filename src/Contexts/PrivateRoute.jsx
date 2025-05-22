@@ -1,6 +1,7 @@
 import React, { use } from 'react';
 import { AuthContext } from './AuthProvider';
 import { Navigate, useLocation } from 'react-router';
+import Loading from '../Components/Loading';
 
 const PrivateRoute = ({children}) => {
     
@@ -8,7 +9,7 @@ const PrivateRoute = ({children}) => {
     const location = useLocation()
 
     if(loading){
-        return
+        return <Loading></Loading>
     }
 
     if(user){

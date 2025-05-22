@@ -17,7 +17,7 @@ const Login = () => {
         const formData= new FormData(form)
         const email= formData.get("email")
         const password= formData.get("password")
-        console.log(email, password)
+
 
         userLogin(email, password)
         .then(result=>{
@@ -27,7 +27,7 @@ const Login = () => {
         })
         .catch(error=>{
             errorMsg(error.message)
-            console.log(error.message)
+
         })
     }
 

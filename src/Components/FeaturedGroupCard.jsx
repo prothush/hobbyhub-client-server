@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const FeaturedGroupCard = ({group}) => {
-    console.log(group)
+
     return (
         <div className="card bg-base-200 shadow-md hover:shadow-xl transition-all">
               <figure>

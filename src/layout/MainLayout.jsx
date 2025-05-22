@@ -1,9 +1,14 @@
 import React from 'react';
-import { Outlet } from 'react-router';
+import { Outlet, useNavigation } from 'react-router';
 import Footer from '../Components/Footer';
 import Navbar from '../Components/Navbar';
+import Loading from '../Components/Loading';
 
 const MainLayout = () => {
+    const {state}= useNavigation()
+    
+
+
     return (
         <div>
             <header className='w-11/12 mx-auto'>
@@ -12,7 +17,7 @@ const MainLayout = () => {
                 </nav>
             </header>
             <main>
-                <Outlet></Outlet>
+                {state === "loading" ? <Loading></Loading> : <Outlet></Outlet>}
             </main>
             <footer>
                 <Footer></Footer>

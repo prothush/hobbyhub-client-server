@@ -6,7 +6,7 @@ const Navbar = () => {
 
     const { user, loading, logOut, successMsg } = use(AuthContext)
     const navigate = useNavigate()
-    console.log(loading)
+
 
     const handleSignout = () => {
         logOut()

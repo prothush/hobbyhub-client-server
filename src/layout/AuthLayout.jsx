@@ -1,9 +1,11 @@
 import React from 'react';
 import Navbar from '../Components/Navbar';
-import { Outlet } from 'react-router';
+import { Outlet} from 'react-router';
 import Footer from '../Components/Footer';
+import Loading from '../Components/Loading';
 
 const AuthLayout = () => {
+
     return (
         <div>
             <header className='w-11/12 mx-auto'>

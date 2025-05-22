@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
@@ -19,6 +19,7 @@ import UpdateGroup from './Components/UpdateGroup.jsx'
 import Error from './Components/Error.jsx'
 
 const router = createBrowserRouter([
+  
   {
     path: "/",
     Component: MainLayout,
@@ -34,28 +35,28 @@ const router = createBrowserRouter([
       },
       {
         path: "allgroups",
-        loader: ()=>fetch("http://localhost:3000/groups"),
+        loader: () => fetch("http://localhost:3000/groups"),
         Component: AllGroups
       },
       {
-        path:"groupsdetails/:id",
-        loader: ({params})=>fetch(`http://localhost:3000/groups/${params.id}`),
+        path: "groupsdetails/:id",
+        loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
         Component: GroupDetails
       },
       {
         path: "mygroups",
-        loader: ()=>fetch("http://localhost:3000/groups"),
+        loader: () => fetch("http://localhost:3000/groups"),
         element: <PrivateRoute><MyGroups></MyGroups></PrivateRoute>
       },
       {
         path: "updategroup/:id",
-        loader: ({params})=>fetch(`http://localhost:3000/groups/${params.id}`),
+        loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
         element: <PrivateRoute><UpdateGroup></UpdateGroup></PrivateRoute>
 
 
 
       }
-      
+
     ]
   },
   {

@@ -4,7 +4,7 @@ import Swal from 'sweetalert2';
 
 const CreateGroup = () => {
 
-    const { user, loading } = use(AuthContext)
+    const { user} = use(AuthContext)
 
 
     
@@ -34,12 +34,6 @@ const CreateGroup = () => {
                 }
             })
     }
-
-    if (loading) {
-        return <span>Loading...</span>
-    }
-
-
 
     return (
 
