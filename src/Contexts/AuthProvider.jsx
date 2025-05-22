@@ -1,5 +1,5 @@
 import React, { createContext, useEffect, useState} from 'react';
-import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateProfile} from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile} from "firebase/auth";
 import { auth } from '../firebase/firebase';
 import { toast } from 'react-toastify';
 
@@ -7,6 +7,8 @@ export const AuthContext= createContext()
 
 
 const AuthProvider = ({children}) => {
+    
+    const provider = new GoogleAuthProvider();
     
     const [user, setUser]= useState("")
     const [loading, setLoading]= useState(true)
@@ -17,6 +19,10 @@ const AuthProvider = ({children}) => {
     const userLogin= (email, password)=>{
         return signInWithEmailAndPassword(auth, email, password)
 
+    }
+
+    const googleLogin= ()=>{
+        return signInWithPopup(auth, provider)
     }
 
     const logOut = ()=>{
@@ -48,6 +54,7 @@ const AuthProvider = ({children}) => {
 
     const authData= {
         userLogin,
+        googleLogin,
         createUser,
         successMsg,
         errorMsg,

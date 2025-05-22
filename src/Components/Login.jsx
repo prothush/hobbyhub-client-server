@@ -1,10 +1,11 @@
 import React, { use } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Contexts/AuthProvider';
+import { FcGoogle } from 'react-icons/fc';
 
 const Login = () => {
 
-    const {userLogin, successMsg, errorMsg}= use(AuthContext)
+    const {userLogin, successMsg, errorMsg, googleLogin}= use(AuthContext)
     const navigate= useNavigate()
 
     const location= useLocation()
@@ -28,13 +29,19 @@ const Login = () => {
             errorMsg(error.message)
             console.log(error.message)
         })
+    }
 
-        
-
-
-
-
-
+    const handleGoogle = ()=>{
+        googleLogin()
+        .then(result=>{
+            const user= result.user
+            navigate(`${location.state ? location.state : "/"}`)
+            successMsg("Successfully logged In")
+        })
+        .catch(error=>{
+            const err= error.message
+            errorMsg(error)
+        })
     }
 
 
@@ -55,7 +62,7 @@ const Login = () => {
                         <button type='submit' className="btn btn-neutral mt-4">Login</button>
                     </form>
                     <h3 className='text-center text-lg font-semibold'>Or</h3>
-                    {/* <button onClick={handleGoogle} className="btn btn-neutral"><FcGoogle size={20} /> Sign In With Google</button> */}
+                    <button onClick={handleGoogle} className="btn btn-neutral"><FcGoogle size={20} /> Sign In With Google</button>
                     <p className='font-semibold text-center'>Don't Have An Account? <Link className='text-secondary' to="/auth/register">Register</Link></p>
                 </div>
             </div>
