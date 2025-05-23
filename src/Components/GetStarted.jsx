@@ -17,7 +17,7 @@ const GetStarted = () => {
                         "Build lasting friendships and networks",
                         "Grow a vibrant community around your favorite hobby"]} />
                 </p>
-                <Link to="/creategroup" className="btn btn-neutral text-lg">
+                <Link to="/createGroup" className="btn btn-neutral text-lg">
                     Create a Group
                 </Link>
             </div>

@@ -69,7 +69,7 @@ const MyGroups = () => {
                             <td>{group.maxnumber}</td>
                             <td>{group.date}</td>
                             <td className='flex gap-5'>
-                                <Link to={`/updategroup/${group._id}`}><button className='btn btn-xs lg:btn-md  btn-warning'>Update</button></Link>
+                                <Link to={`/updateGroup/${group._id}`}><button className='btn btn-xs lg:btn-md  btn-warning'>Update</button></Link>
                                 <button onClick={() => handleDeleteGroup(group._id)} className='btn btn-xs lg:btn-md btn-error'>Delete</button>
                             </td>
 

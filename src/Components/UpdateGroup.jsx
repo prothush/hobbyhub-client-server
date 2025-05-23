@@ -45,7 +45,7 @@ const UpdateGroup = () => {
                         showConfirmButton: false,
                         timer: 1500
                     });
-                    navigate("/mygroups")
+                    navigate("/myGroups")
                     
                 }
             })

@@ -32,9 +32,9 @@ const Navbar = () => {
     const links = (
         <>
             <li> <NavLink to="/">Home</NavLink> </li>
-            <li> <NavLink to="/allgroups">All Groups</NavLink> </li>
-            <li> <NavLink to="/creategroup">Create Group</NavLink> </li>
-            <li> <NavLink to="/mygroups">My Groups</NavLink> </li>
+            <li> <NavLink to="/groups">All Groups</NavLink> </li>
+            <li> <NavLink to="/createGroup">Create Group</NavLink> </li>
+            <li> <NavLink to="/myGroups">My Groups</NavLink> </li>
         </>
     )
 

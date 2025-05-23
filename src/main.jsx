@@ -18,6 +18,7 @@ import PrivateRoute from './Contexts/PrivateRoute.jsx'
 import UpdateGroup from './Components/UpdateGroup.jsx'
 import Error from './Components/Error.jsx'
 
+
 const router = createBrowserRouter([
   
   {
@@ -30,26 +31,26 @@ const router = createBrowserRouter([
         Component: Home
       },
       {
-        path: "creategroup",
+        path: "createGroup",
         element: <PrivateRoute><CreateGroup></CreateGroup></PrivateRoute>
       },
       {
-        path: "allgroups",
+        path: "groups",
         loader: () => fetch("http://localhost:3000/groups"),
         Component: AllGroups
       },
       {
-        path: "groupsdetails/:id",
+        path: "group/:id",
         loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
         element: <PrivateRoute><GroupDetails></GroupDetails></PrivateRoute>
       },
       {
-        path: "mygroups",
+        path: "myGroups",
         loader: () => fetch("http://localhost:3000/groups"),
         element: <PrivateRoute><MyGroups></MyGroups></PrivateRoute>
       },
       {
-        path: "updategroup/:id",
+        path: "updateGroup/:id",
         loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
         element: <PrivateRoute><UpdateGroup></UpdateGroup></PrivateRoute>
 

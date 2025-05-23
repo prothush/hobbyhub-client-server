@@ -18,7 +18,7 @@ const GroupsCard = ({group}) => {
                 <p><strong>Start Date:</strong> {group.date}</p>
               </div>
               <div className="card-actions justify-end mt-4">
-                <Link to={`/groupsdetails/${group._id}`} className="btn btn-primary">
+                <Link to={`/group/${group._id}`} className="btn btn-primary">
                   See More
                 </Link>
               </div>

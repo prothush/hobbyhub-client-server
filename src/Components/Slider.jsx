@@ -32,7 +32,7 @@ const Slider = () => {
                 <p className="text-lg md:text-xl">
                   Find people who share your passion and build lasting connections.
                 </p>
-                <Link to="/allgroups" className="btn btn-primary btn-wide">
+                <Link to="/groups" className="btn btn-primary btn-wide">
                   Explore All Groups
                 </Link>
               </div>
@@ -55,7 +55,7 @@ const Slider = () => {
                 <p className="text-lg md:text-xl">
                   Start a club, invite members, and lead exciting meetups.
                 </p>
-                <Link to="/allgroups" className="btn btn-primary btn-wide">
+                <Link to="/groups" className="btn btn-primary btn-wide">
                   Explore All Groups
                 </Link>
               </div>
@@ -78,7 +78,7 @@ const Slider = () => {
                 <p className="text-lg md:text-xl">
                   Attend events tailored to your interests and hobbies.
                 </p>
-                <Link to="/allgroups" className="btn btn-primary btn-wide">
+                <Link to="/groups" className="btn btn-primary btn-wide">
                   Explore All Groups
                 </Link>
               </div>
