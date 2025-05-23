@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBNc5q-1i3RR9FK-jDThDNBi0UAYwe28BU",
-  authDomain: "hobbyhub-app-server.firebaseapp.com",
-  projectId: "hobbyhub-app-server",
-  storageBucket: "hobbyhub-app-server.firebasestorage.app",
-  messagingSenderId: "212127425744",
-  appId: "1:212127425744:web:2aaaa58768919aef756ad5"
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase
