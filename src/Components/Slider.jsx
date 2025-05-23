@@ -10,7 +10,7 @@ import sliderThree from '../assets/slide3.jpg'
 
 const Slider = () => {
   return (
-    <div className="w-full h-[80vh]">
+    <div className="w-11/12 mx-auto h-[80vh]">
       <Swiper
         modules={[Autoplay]}
         autoplay={{ delay: 3500 }}

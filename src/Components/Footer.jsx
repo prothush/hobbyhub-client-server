@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 
 const Footer = () => {
     return (
-        <div className="bg-black text-white py-10 mt-10">
+        <div className="bg-black text-white py-10">
             <div className="w-11/12 mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
                     <h2 className="text-2xl font-bold text-primary mb-2">HobbyHub</h2>
@@ -24,8 +24,8 @@ const Footer = () => {
                 <div>
                     <h3 className="font-semibold mb-2">Follow Us</h3>
                     <div className="flex space-x-4 text-2xl">
-                        <a href="www.facebook.com/prothush" className="hover:text-primary"><FaFacebook /></a>
-                        <a href="www.twitter.com/prothush" className="hover:text-primary"><FaTwitter /></a>
+                        <a href="https://www.facebook.com/prothush" target='_blank' className="hover:text-primary"><FaFacebook /></a>
+                        <a href="https://www.twitter.com/prothush" target='_blank' className="hover:text-primary"><FaTwitter /></a>
                     </div>
                 </div>
             </div>

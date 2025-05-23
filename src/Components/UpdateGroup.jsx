@@ -104,6 +104,16 @@ const UpdateGroup = () => {
                         <input name="photourl" type="url" className="input input-bordered w-full" defaultValue={group.photourl} />
                     </div>
 
+                    <div>
+                        <label className="label font-semibold">Name</label>
+                        <input name="location" type="text" className="input input-bordered w-full" defaultValue={group.name} readOnly />
+                    </div>
+
+                    <div>
+                        <label className="label font-semibold">Email</label>
+                        <input name="location" type="email" className="input input-bordered w-full" defaultValue={group.email} readOnly/>
+                    </div>
+
                     <div className="pt-4">
                         <button type="submit" className="btn btn-primary w-full">Update</button>
                     </div>

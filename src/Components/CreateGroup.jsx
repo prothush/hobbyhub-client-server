@@ -79,7 +79,7 @@ const CreateGroup = () => {
                     </div>
 
                     <div>
-                        <label className="label font-semibold">Start Date</label>
+                        <label className="label font-semibold">Start Date  (Deadline Euivalent) </label>
                         <input name="date" type="date" className="input input-bordered w-full" />
                     </div>
 
