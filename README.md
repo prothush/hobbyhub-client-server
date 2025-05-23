@@ -2,7 +2,7 @@
 A Local Hobby Group Organizer
 
 ## 🌐 Live Website
-[Visit HobbyHub]()
+[Visit HobbyHub](https://hobbyhubs.netlify.app/)
 
 ## 🚀 About the Project
 HobbyHub is a vibrant platform designed to help individuals discover, join, and create local hobby-based groups. Whether you're passionate about painting, hiking, cooking, or reading, HobbyHub brings people together through shared interests, fostering community connections and fun experiences.

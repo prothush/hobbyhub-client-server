@@ -26,7 +26,7 @@ const Slider = () => {
           >
             <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40 flex items-center justify-center">
               <div className="text-center text-white space-y-5 px-5 max-w-2xl">
-                <h2 className="text-4xl md:text-5xl font-bold">
+                <h2 className="text-2xl md:text-5xl font-bold">
                   Join the Community of Passionate Hobbyists
                 </h2>
                 <p className="text-lg md:text-xl">
@@ -49,7 +49,7 @@ const Slider = () => {
           >
             <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40 flex items-center justify-center">
               <div className="text-center text-white space-y-5 px-5 max-w-2xl">
-                <h2 className="text-4xl md:text-5xl font-bold">
+                <h2 className="text-2xl md:text-5xl font-bold">
                   Create Your Own Group and Share What You Love
                 </h2>
                 <p className="text-lg md:text-xl">
@@ -72,7 +72,7 @@ const Slider = () => {
           >
             <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/40 flex items-center justify-center">
               <div className="text-center text-white space-y-5 px-5 max-w-2xl">
-                <h2 className="text-4xl md:text-5xl font-bold">
+                <h2 className="text-2xl md:text-5xl font-bold">
                   Explore Local Events & Meet Like-Minded People
                 </h2>
                 <p className="text-lg md:text-xl">

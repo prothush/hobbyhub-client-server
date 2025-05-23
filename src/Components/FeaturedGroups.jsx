@@ -13,7 +13,7 @@ const FeaturedGroups = ({groups}) => {
     return (
          <div className="py-10 bg-base-100 mt-10">
       <div className="w-11/12 mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center mb-8">
+        <h2 className="text-lg md:text-4xl font-bold text-center mb-8">
           Featured Hobby Groups
         </h2>
 

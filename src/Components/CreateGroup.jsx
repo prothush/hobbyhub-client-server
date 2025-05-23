@@ -39,7 +39,7 @@ const CreateGroup = () => {
 
         <div>
             <div className="max-w-3xl mx-auto p-6 mt-10 bg-base-100 shadow-md rounded-lg">
-                <h2 className="text-3xl font-bold text-center mb-8">Create a New Hobby Group</h2>
+                <h2 className="text-xl md:text-3xl font-bold text-center mb-8">Create a New Hobby Group</h2>
 
                 <form className="space-y-6" onSubmit={handleGroupCreate}>
 

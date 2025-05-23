@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { Tooltip } from 'react-tooltip'
 
 const GroupsCard = ({group}) => {
 
@@ -18,7 +19,8 @@ const GroupsCard = ({group}) => {
                 <p><strong>Start Date:</strong> {group.date}</p>
               </div>
               <div className="card-actions justify-end mt-4">
-                <Link to={`/group/${group._id}`} className="btn btn-primary">
+                <Link data-tooltip-id="my-tooltip" data-tooltip-content="Click here to more details!" data-tooltip-place="top" to={`/group/${group._id}`} className="btn btn-primary">
+                <Tooltip id="my-tooltip" />
                   See More
                 </Link>
               </div>

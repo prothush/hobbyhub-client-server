@@ -7,7 +7,6 @@ import { AuthContext } from '../Contexts/AuthProvider';
 
 const MainLayout = () => {
     const {theme}= use(AuthContext)
-    console.log(theme)
     const {state}= useNavigation()
     const location = useLocation()
     
