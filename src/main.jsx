@@ -36,22 +36,22 @@ const router = createBrowserRouter([
       },
       {
         path: "groups",
-        loader: () => fetch("http://localhost:3000/groups"),
+        loader: () => fetch("https://b11a10-server-side-prothush.vercel.app/groups"),
         Component: AllGroups
       },
       {
         path: "group/:id",
-        loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+        loader: ({ params }) => fetch(`https://b11a10-server-side-prothush.vercel.app/groups/${params.id}`),
         element: <PrivateRoute><GroupDetails></GroupDetails></PrivateRoute>
       },
       {
         path: "myGroups",
-        loader: () => fetch("http://localhost:3000/groups"),
+        loader: () => fetch("https://b11a10-server-side-prothush.vercel.app/groups"),
         element: <PrivateRoute><MyGroups></MyGroups></PrivateRoute>
       },
       {
         path: "updateGroup/:id",
-        loader: ({ params }) => fetch(`http://localhost:3000/groups/${params.id}`),
+        loader: ({ params }) => fetch(`https://b11a10-server-side-prothush.vercel.app/groups/${params.id}`),
         element: <PrivateRoute><UpdateGroup></UpdateGroup></PrivateRoute>
 
 

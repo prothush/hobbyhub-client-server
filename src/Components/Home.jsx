@@ -11,7 +11,7 @@ const Home = () => {
     const [groups, setGroups]= useState([])
 
     useEffect(()=>{
-        fetch("http://localhost:3000/groups")
+        fetch("https://b11a10-server-side-prothush.vercel.app/groups")
         .then(res=>res.json())
         .then(data=> setGroups(data))
     }, [])

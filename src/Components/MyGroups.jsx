@@ -22,7 +22,7 @@ const MyGroups = () => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:3000/groups/${id}`, {
+                fetch(`https://b11a10-server-side-prothush.vercel.app/groups/${id}`, {
                     method: "DELETE"
                 })
                     .then(res => res.json())

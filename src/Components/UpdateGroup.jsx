@@ -28,7 +28,7 @@ const UpdateGroup = () => {
 
         
 
-        fetch(`http://localhost:3000/groups/${_id}`, {
+        fetch(`https://b11a10-server-side-prothush.vercel.app/groups/${_id}`, {
             method: "PUT",
             headers: {
                 "content-type": "application/json"

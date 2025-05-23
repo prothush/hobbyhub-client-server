@@ -15,7 +15,7 @@ const CreateGroup = () => {
         const formData = new FormData(form)
         const createdGroup = Object.fromEntries(formData.entries())
 
-        fetch("http://localhost:3000/groups", {
+        fetch("https://b11a10-server-side-prothush.vercel.app/groups", {
             method: "POST",
             headers: {
                 "content-type": "application/json"
