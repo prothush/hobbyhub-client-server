@@ -1,12 +1,47 @@
-# React + Vite
+# HobbyHub  
+A Local Hobby Group Organizer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🌐 Live Website
+[Visit HobbyHub]()
 
-Currently, two official plugins are available:
+## 🚀 About the Project
+HobbyHub is a vibrant platform designed to help individuals discover, join, and create local hobby-based groups. Whether you're passionate about painting, hiking, cooking, or reading, HobbyHub brings people together through shared interests, fostering community connections and fun experiences.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
+- 🔐 **Authentication System**: Secure email/password login and registration with validation. Google or GitHub login is also implemented.
+- 🏷️ **Create & Manage Hobby Groups**: Users can create, update, and delete their own groups.
+- 🧑‍🤝‍🧑 **Join Groups**: Users can join active hobby groups and explore group details.
+- 📱 **Responsive Design**: Seamlessly works on all devices—mobile, tablet, and desktop.
+- 🎨 **Unique UI/UX**: Custom, modern interface not based on module templates or prior projects.
+- 🔄 **Dark/Light Mode Toggle**: Switch between themes for a personalized experience. Homepage Only.
+- 📦 **Tech & Tools Integration**:
+  - Firebase Authentication
+  - MongoDB (with environment variable protection)
+  - React Simple Typewriter
+  - React Tooltip
 
-## Expanding the ESLint configuration
+## 🧾 Pages & Routes
+- `/` - Home page with banner, featured groups, and more
+- `/login` - User login
+- `/register` - User registration
+- `/groups` - View all hobby groups
+- `/group/:id` - Group details and join functionality
+- `/createGroup` - Create a new hobby group (private)
+- `/myGroups` - View, update, delete user's own groups (private)
+- `/updateGroup/:id` - Update group details (private)
+- `*` - 404 Not Found
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Development
+- **Frontend**: React, TailwindCSS
+- **Backend**: Node.js, Express, MongoDB
+- **Client Hosting**: [Netlify]
+- **Server Hosting**: Vercel
+- **Environment Management**: Firebase keys & MongoDB URI stored in `.env`
+
+## 📜 Additional Information
+- Group creation and joining is protected by time constraints—past start dates will not allow new members.
+- Custom Toast/SweetAlert notifications are used instead of browser alerts.
+- All private routes persist login status on reload.
+
+---
+
