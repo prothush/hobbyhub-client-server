@@ -52,7 +52,7 @@ const Navbar = () => {
                         {links}
                     </ul>
                 </div>
-                <a className="btn btn-ghost text-xl">HobbyHub</a>
+                <Link to="/" className="btn btn-ghost text-sm md:text-xl">HobbyHub</Link>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">
@@ -91,8 +91,8 @@ const Navbar = () => {
                         <>
                             {
                                 loading ? <span className="loading loading-spinner loading-xl"></span> : <>
-                                    <Link to="/auth/login"><button className="btn btn-neutral">Login</button></Link>
-                                    <Link to="/auth/register"><button className="btn btn-primary">Register</button></Link>
+                                    <Link to="/auth/login"><button className="btn btn-neutral btn-sm md:btn-md">Login</button></Link>
+                                    <Link to="/auth/register"><button className="btn btn-primary btn-sm md:btn-md">Register</button></Link>
                                 </>
                             }
 
