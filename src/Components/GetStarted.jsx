@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { Typewriter } from 'react-simple-typewriter';
 
 const GetStarted = () => {
     return (
@@ -9,7 +10,12 @@ const GetStarted = () => {
                     Ready to Start Your Own Hobby Group?
                 </h2>
                 <p className="text-lg mb-8">
-                    Connect with like-minded people, organize meetups, and grow a passionate community around your interests. It all starts with one click.
+                    <Typewriter cursor={true} loop={0} deleteSpeed={40} typeSpeed={40} words={[
+                        "Connect with people who share your interests",
+                        "Organize meetups—in person or online",
+                        "Share ideas, tips, and experiences",
+                        "Build lasting friendships and networks",
+                        "Grow a vibrant community around your favorite hobby"]} />
                 </p>
                 <Link to="/creategroup" className="btn btn-neutral text-lg">
                     Create a Group
